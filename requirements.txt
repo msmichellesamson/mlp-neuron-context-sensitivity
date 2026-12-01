@@ -1,0 +1,13 @@
+transformer-lens==0.14.1
+torch==2.2.1
+torchvision==0.17.1
+numpy==1.26.4
+scipy==1.13.0
+matplotlib==3.8.4
+datasets==2.19.1
+transformers==4.40.1
+tqdm==4.66.4
+pandas==2.2.2
+seaborn==0.13.2
+einops==0.7.0
+jaxtyping==0.2.28
