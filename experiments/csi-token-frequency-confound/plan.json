@@ -1,0 +1,28 @@
+{
+  "slug": "csi-token-frequency-confound",
+  "title": "Is CSI confounded by token frequency?",
+  "question": "Do the low-CSI 'context-free' neurons mostly fire on high-frequency tokens, and does controlling for token frequency change the early/late layer gap?",
+  "hypothesis": "I expect a negative correlation between a neuron's max-activating token frequency and its CSI \u2014 frequent tokens (punctuation, 'the', 'of') should dominate low-CSI neurons. If true, part of the 'early layers are context-free' story may just be 'early layers specialize on frequent tokens, which have less context variance to explain.' I expect the early/late gap to shrink but not vanish after reweighting.",
+  "method": "Load results/csi_matrix.npy. For each neuron, use neuron_spotlight-style top-k max activating tokens over a 2k-sample WikiText-103 slice to get its 'preferred token.' Compute unigram frequency of that token from the same WikiText slice. Measure Spearman correlation between log-frequency and CSI, per layer and overall. Then rerun the early-vs-late Mann-Whitney test on a frequency-stratified subsample (match early and late neurons by preferred-token frequency bucket) and compare effect sizes to the unstratified baseline from stats.py.",
+  "dataset": "wikitext-103-raw-v1 (HF datasets), ~2000 sample contexts, same seed as sample_contexts.py",
+  "metrics": [
+    "Spearman rho(log token freq, CSI) per layer",
+    "Mann-Whitney U effect size early vs late, stratified vs unstratified"
+  ],
+  "requirements": [
+    "torch",
+    "transformer-lens",
+    "datasets",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pandas"
+  ],
+  "expected_artifacts": [
+    "experiments/csi-token-frequency-confound/results.json",
+    "experiments/csi-token-frequency-confound/freq_vs_csi.png",
+    "experiments/csi-token-frequency-confound/findings.md"
+  ],
+  "expected_runtime_seconds": 240,
+  "why_this_next": "The current findings flag punctuation neurons as unusually low-CSI and note the early/late split is 'messier than expected.' Before writing more interpretive narrative on top of CSI, it's worth checking whether CSI is partly a frequency artifact \u2014 a classic confound in activation-variance measures. This is the kind of honest self-audit a reviewer would ask for, and it either strengthens or usefully complicates the headline claim."
+}
